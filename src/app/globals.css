@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  undanganyuk.com design tokens
+  Palet sumber: AGENTS.md §5 (warm ivory, forest green, sage, champagne, terracotta lembut)
+*/
+@theme inline {
+  --color-primary: #28372e;        /* forest green */
+  --color-primary-foreground: #faf7f1;
+  --color-secondary: #9aab91;      /* sage */
+  --color-secondary-foreground: #28372e;
+  --color-background: #faf7f1;     /* warm ivory */
+  --color-foreground: #282a27;     /* text */
+  --color-surface: #ffffff;
+  --color-card: #ffffff;
+  --color-card-foreground: #282a27;
+  --color-accent: #c99487;         /* terracotta lembut */
+  --color-accent-foreground: #28372e;
+  --color-border: #e9e2d8;
+  --color-input: #e9e2d8;
+  --color-ring: #28372e;
+  --color-muted: #f3efe7;
+  --color-muted-foreground: #6b6d68;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-geist-serif), ui-serif, Georgia, serif;
+
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
