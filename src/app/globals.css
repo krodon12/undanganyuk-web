@@ -46,10 +46,10 @@
   0%   { transform: translateX(-120%) skewX(-12deg); }
   100% { transform: translateX(240%)  skewX(-12deg); }
 }
-/* glow border emas yang bernapas — sangat halus */
+/* glow border emas yang bernapas — level medium */
 @keyframes premium-glow {
-  0%, 100% { box-shadow: 0 0 10px 1px rgb(201 148 135 / 0.10), 0 0 20px 2px rgb(201 148 135 / 0.05); }
-  50%      { box-shadow: 0 0 14px 2px rgb(201 148 135 / 0.20), 0 0 28px 4px rgb(201 148 135 / 0.10); }
+  0%, 100% { box-shadow: 0 0 12px 1px rgb(201 148 135 / 0.15), 0 0 24px 2px rgb(201 148 135 / 0.08); }
+  50%      { box-shadow: 0 0 20px 3px rgb(201 148 135 / 0.32), 0 0 40px 6px rgb(201 148 135 / 0.16); }
 }
 /* badge bintang kelap-kelip */
 @keyframes premium-twinkle {
@@ -60,23 +60,23 @@
 .card-premium {
   position: relative;
   overflow: hidden;
-  animation: premium-glow 4.5s ease-in-out infinite;
+  animation: premium-glow 3.2s ease-in-out infinite;
 }
-/* pita cahaya — tipis dan transparan, lewat tiap 6 detik */
+/* pita cahaya — jelas tapi gak blinding, lewat tiap 4.5 detik */
 .card-premium::after {
   content: "";
   position: absolute;
   inset: 0;
-  width: 35%;
+  width: 40%;
   background: linear-gradient(
     100deg,
     transparent 0%,
-    rgb(255 255 255 / 0.18) 45%,
-    rgb(255 244 230 / 0.25) 55%,
+    rgb(255 255 255 / 0.35) 45%,
+    rgb(255 240 220 / 0.5) 55%,
     transparent 100%
   );
   transform: translateX(-120%) skewX(-12deg);
-  animation: premium-shimmer 6s ease-in-out 2s infinite;
+  animation: premium-shimmer 4.5s ease-in-out 1.5s infinite;
   pointer-events: none;
 }
 /* hormati preferensi reduced motion */
