@@ -57,7 +57,7 @@ export default function HargaPage() {
               key={paket.nama}
               className={`relative flex flex-col rounded-2xl border bg-surface p-8 shadow-sm ${
                 paket.populer
-                  ? "card-premium border-accent/60 bg-gradient-to-b from-accent/5 to-transparent"
+                  ? "card-premium border-accent/40"
                   : ""
               }`}
             >
