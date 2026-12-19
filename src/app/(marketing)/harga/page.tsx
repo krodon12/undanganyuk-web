@@ -56,12 +56,14 @@ export default function HargaPage() {
             <div
               key={paket.nama}
               className={`relative flex flex-col rounded-2xl border bg-surface p-8 shadow-sm ${
-                paket.populer ? "border-primary shadow-md ring-1 ring-primary" : ""
+                paket.populer
+                  ? "card-premium border-accent/60 bg-gradient-to-b from-accent/5 to-transparent"
+                  : ""
               }`}
             >
               {paket.populer && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-medium text-primary-foreground">
-                  Paling Favorit
+                <span className="badge-twinkle absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-accent to-[#d9a897] px-4 py-1.5 text-xs font-semibold text-white shadow-md">
+                  ✨ Paling Favorit
                 </span>
               )}
               <h2 className="font-semibold">{paket.nama}</h2>

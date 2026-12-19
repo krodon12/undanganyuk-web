@@ -39,3 +39,54 @@
     @apply bg-background text-foreground antialiased;
   }
 }
+
+/* ===== Premium card "blink blink" ===== */
+/* shimmer yang jalan melintasi kartu premium */
+@keyframes premium-shimmer {
+  0%   { transform: translateX(-120%) skewX(-12deg); }
+  100% { transform: translateX(240%)  skewX(-12deg); }
+}
+/* glow border emas yang bernapas */
+@keyframes premium-glow {
+  0%, 100% { box-shadow: 0 0 18px 2px rgb(201 148 135 / 0.25), 0 0 36px 4px rgb(201 148 135 / 0.12); }
+  50%      { box-shadow: 0 0 28px 4px rgb(201 148 135 / 0.45), 0 0 56px 8px rgb(201 148 135 / 0.22); }
+}
+/* badge bintang kelap-kelip */
+@keyframes premium-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.35; transform: scale(0.82); }
+}
+
+.card-premium {
+  position: relative;
+  overflow: hidden;
+  animation: premium-glow 2.6s ease-in-out infinite;
+}
+/* pita cahaya (dipicu tiap beberapa detik via CSS animation-delay trick) */
+.card-premium::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.55) 45%,
+    rgb(255 244 230 / 0.75) 55%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-12deg);
+  animation: premium-shimmer 3.2s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+/* hormati preferensi reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card-premium,
+  .card-premium::after {
+    animation: none;
+  }
+}
+
+.badge-twinkle {
+  animation: premium-twinkle 1.6s ease-in-out infinite;
+}
