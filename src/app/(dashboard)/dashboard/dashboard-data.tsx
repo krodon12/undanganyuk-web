@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
 import { logoutAction } from "@/app/(auth)/actions";
 import {
-  archiveInvitationAction,
   deleteInvitationAction,
+  setStatusAction,
 } from "./actions";
 import { requireUser } from "./guard";
 
@@ -89,23 +89,91 @@ export async function DashboardSidebar() {
   );
 }
 
+const PAGE_SIZE = 10;
+
+const FEEDBACK: Record<string, string> = {
+  created: "Undangan berhasil dibuat",
+  updated: "Perubahan tersimpan",
+  deleted: "Undangan dihapus",
+  id: "ID undangan tidak valid",
+  status: "Status tidak valid",
+};
+
 /** Statistik + daftar undangan user — async, di-render dalam Suspense. */
-export async function DashboardData() {
+export async function DashboardData({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | undefined>>;
+}) {
   const user = await requireUser();
   const supabase = await createClient();
+  const sp = await searchParams;
 
-  const { data: undangan, error } = await supabase
+  const filter = ["draft", "published", "archived"].includes(sp.status ?? "")
+    ? sp.status
+    : undefined;
+  const page = Math.max(1, parseInt(sp.page ?? "1", 10) || 1);
+
+  const { data: undangan, error, count } = await supabase
     .from("invitations")
-    .select("id, slug, title, couple_a, couple_b, event_date, status")
+    .select("id, slug, title, couple_a, couple_b, event_date, status", { count: "exact" })
     .eq("user_id", user.id)
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
 
-  const total = undangan?.length ?? 0;
+  const total = count ?? 0;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const published = undangan?.filter((u) => u.status === "published").length ?? 0;
   const draft = undangan?.filter((u) => u.status === "draft").length ?? 0;
 
+  const feedbackMsg = sp.created || sp.updated || sp.deleted || sp.error;
+  const feedbackKey = sp.created ? "created" : sp.updated ? "updated" : sp.deleted ? "deleted" : sp.error ?? "";
+
   return (
     <>
+      {/* feedback banner */}
+      {feedbackMsg && (
+        <p
+          role="status"
+          className={`mt-4 rounded-lg px-4 py-2.5 text-sm ${
+            sp.error
+              ? "bg-destructive/10 text-destructive"
+              : "bg-secondary/30 text-primary"
+          }`}
+        >
+          {FEEDBACK[feedbackKey] ?? feedbackMsg}
+        </p>
+      )}
+
+      {/* filter status */}
+      <div className="mt-6 flex flex-wrap gap-2" aria-label="Filter status">
+        {[
+          { label: "Semua", val: undefined },
+          { label: "Draft", val: "draft" },
+          { label: "Published", val: "published" },
+          { label: "Archived", val: "archived" },
+        ].map(({ label, val }) => {
+          const qs = new URLSearchParams();
+          if (val) qs.set("status", val);
+          const href = `/dashboard${qs.size ? `?${qs}` : ""}`;
+          const aktif = (filter ?? undefined) === val;
+          return (
+            <Link
+              key={label}
+              href={href}
+              aria-current={aktif ? "true" : undefined}
+              className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+                aktif
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-surface text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {label}
+            </Link>
+          );
+        })}
+      </div>
+
       {/* kartu statistik */}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {[
@@ -146,23 +214,27 @@ export async function DashboardData() {
             </div>
             <div className="flex flex-wrap gap-2">
               {u.status === "draft" && (
-                <form action={archiveInvitationAction}>
+                <form action={setStatusAction}>
                   <input type="hidden" name="id" value={u.id} />
-                  <input type="hidden" name="publish" value="1" />
+                  <input type="hidden" name="status" value="published" />
                   <button type="submit" className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90">
                     Publish
                   </button>
                 </form>
               )}
               {u.status === "published" && (
-                <form action={archiveInvitationAction}>
+                <form action={setStatusAction}>
                   <input type="hidden" name="id" value={u.id} />
+                  <input type="hidden" name="status" value="archived" />
                   <button type="submit" className="flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm hover:bg-muted" title="Arsipkan">
                     <Archive className="size-3.5" aria-hidden />
                     Arsipkan
                   </button>
                 </form>
               )}
+              <Button asChild variant="outline" size="sm">
+                <Link href={`/dashboard/${u.id}/edit`}>Edit</Link>
+              </Button>
               <Button asChild variant="outline" size="sm">
                 <Link href={`/i/${u.slug}`}>Preview</Link>
               </Button>
@@ -176,6 +248,31 @@ export async function DashboardData() {
           </div>
         ))}
       </div>
+
+      {/* pagination */}
+      {totalPages > 1 && (
+        <nav aria-label="Navigasi halaman" className="mt-6 flex items-center justify-center gap-2">
+          {page > 1 && (
+            <Link
+              href={`/dashboard?${new URLSearchParams({ ...(filter ? { status: filter } : {}), page: String(page - 1) })}`}
+              className="rounded-md border px-3 py-1.5 text-sm hover:bg-muted"
+            >
+              Sebelumnya
+            </Link>
+          )}
+          <span className="text-sm text-muted-foreground">
+            Halaman {page} dari {totalPages}
+          </span>
+          {page < totalPages && (
+            <Link
+              href={`/dashboard?${new URLSearchParams({ ...(filter ? { status: filter } : {}), page: String(page + 1) })}`}
+              className="rounded-md border px-3 py-1.5 text-sm hover:bg-muted"
+            >
+              Berikutnya
+            </Link>
+          )}
+        </nav>
+      )}
 
       {/* empty state */}
       {!error && total === 0 && (

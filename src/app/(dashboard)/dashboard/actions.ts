@@ -5,9 +5,11 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import {
   invitationCreateSchema,
+  invitationUpdateSchema,
   invitationIdSchema,
   firstZodError,
   generateSlug,
+  stripTitles,
 } from "@/lib/invitation-schema";
 
 /**
@@ -25,18 +27,22 @@ function dbErrorMessage(code?: string): string {
   return "Terjadi kesalahan database. Coba lagi nanti.";
 }
 
-export async function createInvitationAction(
-  _prev: FormState | undefined,
-  formData: FormData,
-): Promise<FormState> {
-  const parsed = invitationCreateSchema.safeParse({
+function parseForm(formData: FormData) {
+  return {
     title: formData.get("title"),
     coupleA: formData.get("coupleA"),
     coupleB: formData.get("coupleB"),
     eventDate: formData.get("eventDate"),
     eventTimezone: formData.get("eventTimezone") || "Asia/Jakarta",
     description: formData.get("description") || undefined,
-  });
+  };
+}
+
+export async function createInvitationAction(
+  _prev: FormState | undefined,
+  formData: FormData,
+): Promise<FormState> {
+  const parsed = invitationCreateSchema.safeParse(parseForm(formData));
   if (!parsed.success) return { error: firstZodError(parsed.error) };
 
   const supabase = await createClient();
@@ -45,7 +51,11 @@ export async function createInvitationAction(
 
   // slug unik: 3x percobaan dengan suffix acak (race tetap ditangkap 23505)
   for (let attempt = 0; attempt < 3; attempt++) {
-    const slug = generateSlug(parsed.data.title, parsed.data.coupleA, parsed.data.coupleB);
+    const slug = generateSlug(
+      parsed.data.title,
+      stripTitles(parsed.data.coupleA),
+      stripTitles(parsed.data.coupleB),
+    );
     const { error } = await supabase
       .from("invitations")
       .insert({
@@ -62,7 +72,7 @@ export async function createInvitationAction(
 
     if (!error) {
       revalidatePath("/dashboard");
-      redirect("/dashboard");
+      redirect("/dashboard?created=1");
     }
     if (error.code !== "23505") return { error: dbErrorMessage(error.code) };
   }
@@ -73,13 +83,11 @@ export async function updateInvitationAction(
   _prev: FormState | undefined,
   formData: FormData,
 ): Promise<FormState> {
-  const id = String(formData.get("id") ?? "");
-  const status = String(formData.get("status") ?? "draft");
-  const parsed = invitationIdSchema.safeParse(id);
-  if (!parsed.success) return { error: "ID tidak valid" };
-  if (!["draft", "published", "archived"].includes(status)) {
-    return { error: "Status tidak valid" };
-  }
+  const parsed = invitationUpdateSchema.safeParse({
+    ...parseForm(formData),
+    id: formData.get("id"),
+  });
+  if (!parsed.success) return { error: firstZodError(parsed.error) };
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -87,13 +95,44 @@ export async function updateInvitationAction(
 
   const { error } = await supabase
     .from("invitations")
-    .update({ status })
-    .eq("id", parsed.data)
+    .update({
+      title: parsed.data.title,
+      couple_a: parsed.data.coupleA,
+      couple_b: parsed.data.coupleB,
+      event_date: parsed.data.eventDate,
+      event_timezone: parsed.data.eventTimezone,
+      description: parsed.data.description ?? null,
+    })
+    .eq("id", parsed.data.id)
     .eq("user_id", user.id); // owner-scoped, RLS lapis kedua
 
   if (error) return { error: dbErrorMessage(error.code) };
   revalidatePath("/dashboard");
-  return { success: "Status diperbarui" };
+  redirect("/dashboard?updated=1");
+}
+
+/** transisi status: draft->published, published->archived, archived->draft */
+export async function setStatusAction(formData: FormData): Promise<void> {
+  const parsed = invitationIdSchema.safeParse(String(formData.get("id") ?? ""));
+  if (!parsed.success) redirect("/dashboard?error=id");
+
+  const status = String(formData.get("status") ?? "");
+  if (!["draft", "published", "archived"].includes(status)) {
+    redirect("/dashboard?error=status");
+  }
+
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+
+  await supabase
+    .from("invitations")
+    .update({ status })
+    .eq("id", parsed.data)
+    .eq("user_id", user.id);
+
+  revalidatePath("/dashboard");
+  redirect("/dashboard");
 }
 
 export async function deleteInvitationAction(formData: FormData): Promise<void> {
@@ -111,26 +150,5 @@ export async function deleteInvitationAction(formData: FormData): Promise<void> 
     .eq("user_id", user.id);
 
   revalidatePath("/dashboard");
-  redirect("/dashboard");
-}
-
-export async function archiveInvitationAction(formData: FormData): Promise<void> {
-  const parsed = invitationIdSchema.safeParse(String(formData.get("id") ?? ""));
-  if (!parsed.success) redirect("/dashboard?error=id");
-
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
-
-  // tombol yang sama dipakai Publish (dari draft) & Arsipkan
-  const status = formData.get("publish") === "1" ? "published" : "archived";
-
-  await supabase
-    .from("invitations")
-    .update({ status })
-    .eq("id", parsed.data)
-    .eq("user_id", user.id);
-
-  revalidatePath("/dashboard");
-  redirect("/dashboard");
+  redirect("/dashboard?deleted=1");
 }

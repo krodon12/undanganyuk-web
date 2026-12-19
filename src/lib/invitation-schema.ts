@@ -19,7 +19,6 @@ export const invitationCreateSchema = z.object({
 
 export const invitationUpdateSchema = invitationCreateSchema.extend({
   id: z.string().uuid(),
-  status: z.enum(["draft", "published", "archived"]),
 });
 
 export const invitationIdSchema = z.string().uuid("ID tidak valid");
@@ -37,6 +36,13 @@ export function generateSlug(title: string, coupleA: string, coupleB: string): s
     .slice(0, 40);
   const suffix = Math.random().toString(36).slice(2, 6);
   return `${base || "undangan"}-${suffix}`;
+}
+
+/** normalisasi nama Indonesia utk slug: hilangkan gelar umum */
+export function stripTitles(name: string): string {
+  return name
+    .replace(/\b(bapak|ibu|bpk|sdr|sdri|saudara|i|dr|haji|hajjah|h|and|dan|&)\b/gi, " ")
+    .trim();
 }
 
 /** format error zod jadi pesan pertama */

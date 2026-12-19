@@ -11,7 +11,11 @@ export const metadata: Metadata = {
 };
 
 /** Shell statis + data user dalam Suspense (cacheComponents-compatible). */
-export default function DashboardPage() {
+export default function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | undefined>>;
+}) {
   return (
     <div className="flex min-h-svh bg-muted/30">
       <Suspense fallback={<SidebarFallback />}>
@@ -57,7 +61,7 @@ export default function DashboardPage() {
           </div>
 
           <Suspense fallback={<ListFallback />}>
-            <DashboardData />
+            <DashboardData searchParams={searchParams} />
           </Suspense>
         </main>
       </div>
