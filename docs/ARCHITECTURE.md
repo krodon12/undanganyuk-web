@@ -1,6 +1,6 @@
 # Arsitektur — undanganyuk.com
 
-> Status: Phase 0. Dokumen ini berkembang mengikuti implementasi per fase.
+> Status: Phase 4. Dokumen ini berkembang mengikuti implementasi per fase.
 
 ## Ringkasan
 
@@ -57,6 +57,23 @@ Entitas inti diantisipasi di AGENTS.md §9 (`profiles`, `invitations`,
 `invitation_events`, `guests`, `rsvps`, `wishes`, `orders`, dst.) namun
 migration dibuat **per fase**, tidak sekaligus. Skema terdokumentasi di
 `docs/DATABASE_SCHEMA.md` mulai Phase 2.
+
+## Template engine & editor (Phase 4)
+
+- **Konten vs tema terpisah**: `invitations.content` (jsonb, Zod-validated,
+  versioned) vs `invitations.theme_slug` (konfigurasi visual). Ganti template
+  TIDAK pernah menyentuh konten — kolom terpisah by design.
+- **Template catalog data-driven**: `src/lib/templates.ts` (slug, palette,
+  layout, entitlement premium, fallback compatibility). Template dihapus dari
+  catalog → `getTemplate` chain fallback.
+- **Section renderer reusable**: `src/components/invitation/section-renderer.tsx`
+  dipakai publik `/i/[slug]` DAN live preview editor — satu sumber kebenaran.
+- **Editor**: `/editor/[invitationId]` — section-based (couple, event, story,
+  gallery, quote, music), autosave debounce 1.5s + indikator
+  saving/saved/error, live preview frame HP, upload media via Supabase Storage
+  (path `{user_id}/{invitation_id}/{file}`, MIME + size divalidasi server).
+- Konten korup/tak valid → `parseContent` fallback ke default (renderer tak
+  pernah crash).
 
 ## Sekret
 

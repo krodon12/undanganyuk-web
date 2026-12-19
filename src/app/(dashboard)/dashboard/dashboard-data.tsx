@@ -233,7 +233,10 @@ export async function DashboardData({
                 </form>
               )}
               <Button asChild variant="outline" size="sm">
-                <Link href={`/dashboard/${u.id}/edit`}>Edit</Link>
+                <Link href={`/editor/${u.id}`}>Editor</Link>
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <Link href={`/dashboard/${u.id}/edit`}>Data</Link>
               </Button>
               <Button asChild variant="outline" size="sm">
                 <Link href={`/i/${u.slug}`}>Preview</Link>
