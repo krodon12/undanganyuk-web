@@ -24,10 +24,10 @@ async function EditContent({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
       <h1 className="font-serif text-2xl font-semibold">Edit Undangan</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
+      <p className="mt-1 text-sm text-foreground">
         Ubah data dasar undangan — status {undangan.status}.
       </p>
-      <div className="mt-8 rounded-xl border bg-surface p-6">
+      <div className="glass-strong mt-8 rounded-2xl p-6">
         <FormEdit undangan={undangan as UndanganEdit} />
       </div>
     </>
@@ -42,10 +42,10 @@ export default function EditUndanganPage({
 
   return (
     <div className="flex min-h-svh flex-col bg-muted/30">
-      <div className="border-b bg-surface px-4 py-3">
+      <div className="glass-nav border-b border-white/40 px-4 py-3">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-2 text-sm text-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-4" aria-hidden />
           Kembali ke Dashboard

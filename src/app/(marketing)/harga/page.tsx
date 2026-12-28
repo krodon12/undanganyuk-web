@@ -26,7 +26,7 @@ function Cell({ value }: { value: string | boolean }) {
     return value ? (
       <Check className="mx-auto size-4 text-primary" aria-label="Ya" />
     ) : (
-      <span className="text-muted-foreground/50" aria-label="Tidak">—</span>
+      <span className="text-foreground/50" aria-label="Tidak">—</span>
     );
   }
   return <span>{value}</span>;
@@ -37,14 +37,14 @@ export default function HargaPage() {
     <>
       <section className="border-b border-border bg-muted/40">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-20">
-          <span className="inline-flex items-center gap-2 rounded-full border bg-surface px-4 py-1.5 text-sm text-muted-foreground">
+          <span className="inline-flex items-center gap-2 rounded-full border bg-surface px-4 py-1.5 text-sm text-foreground">
             <Sparkles className="size-4 text-accent" aria-hidden />
             Sekali bayar, selamanya aktif
           </span>
           <h1 className="mt-6 font-serif text-4xl font-semibold sm:text-5xl">
             Harga transparan tanpa biaya tersembunyi
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-muted-foreground">
+          <p className="mx-auto mt-5 max-w-2xl text-foreground">
             Mulai gratis, upgrade saat kamu siap. Tidak ada biaya bulanan.
           </p>
         </div>
@@ -69,7 +69,7 @@ export default function HargaPage() {
               <h2 className="font-semibold">{paket.nama}</h2>
               <p className="mt-3">
                 {paket.hargaCoret && (
-                  <span className="mr-2 text-sm text-muted-foreground line-through">
+                  <span className="mr-2 text-sm text-foreground line-through">
                     {paket.hargaCoret}
                   </span>
                 )}
@@ -81,7 +81,7 @@ export default function HargaPage() {
                 {paket.fitur.map((f) => (
                   <li key={f} className="flex items-start gap-2">
                     <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                    <span className="text-muted-foreground">{f}</span>
+                    <span className="text-foreground">{f}</span>
                   </li>
                 ))}
               </ul>
@@ -112,16 +112,16 @@ export default function HargaPage() {
               {perbandingan.map((row) => (
                 <tr key={row.fitur} className="border-b border-border last:border-0">
                   <td className="p-4 font-medium">{row.fitur}</td>
-                  <td className="p-4 text-center text-muted-foreground"><Cell value={row.gratis} /></td>
-                  <td className="p-4 text-center text-muted-foreground"><Cell value={row.premium} /></td>
-                  <td className="p-4 text-center text-muted-foreground"><Cell value={row.business} /></td>
+                  <td className="p-4 text-center text-foreground"><Cell value={row.gratis} /></td>
+                  <td className="p-4 text-center text-foreground"><Cell value={row.premium} /></td>
+                  <td className="p-4 text-center text-foreground"><Cell value={row.business} /></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <p className="mt-8 text-center text-xs text-muted-foreground">
+        <p className="mt-8 text-center text-xs text-foreground">
           Halaman harga masih demo UI — pembayaran & checkout aktif di Phase 7.
         </p>
       </section>

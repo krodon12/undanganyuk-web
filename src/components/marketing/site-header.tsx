@@ -16,7 +16,7 @@ const NAV_LINKS = [
 
 export function SiteHeader({ showAuth = true }: SiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    <header className="glass-nav sticky top-0 z-40 border-0">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2 font-serif text-lg font-semibold text-primary">
           <Heart className="size-5 text-accent" aria-hidden />
@@ -28,7 +28,7 @@ export function SiteHeader({ showAuth = true }: SiteHeaderProps) {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="rounded-md px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               {link.label}
             </Link>
@@ -37,7 +37,7 @@ export function SiteHeader({ showAuth = true }: SiteHeaderProps) {
 
         {showAuth && (
           <div className="hidden items-center gap-2 md:flex">
-            <Button asChild variant="ghost" size="sm">
+            <Button asChild variant="glass" size="sm">
               <Link href="/login">Masuk</Link>
             </Button>
             <Button asChild size="sm">
@@ -49,19 +49,19 @@ export function SiteHeader({ showAuth = true }: SiteHeaderProps) {
         {/* mobile nav: details/summary tanpa JS */}
         <details className="relative md:hidden">
           <summary
-            className="flex size-9 cursor-pointer list-none items-center justify-center rounded-md border text-foreground [&::-webkit-details-marker]:hidden"
+            className="glass flex size-9 cursor-pointer list-none items-center justify-center rounded-lg text-foreground [&::-webkit-details-marker]:hidden"
             aria-label="Buka menu navigasi"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
             </svg>
           </summary>
-          <div className="absolute right-0 top-11 w-56 rounded-xl border bg-surface p-2 shadow-lg">
+          <div className="glass-strong absolute right-0 top-11 w-56 max-w-[calc(100vw-2rem)] rounded-2xl p-2 shadow-xl">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="block rounded-md px-3 py-2 text-sm text-foreground hover:bg-muted"
+                className="block rounded-lg px-3 py-2 text-sm text-foreground hover:bg-white/50"
               >
                 {link.label}
               </Link>
@@ -69,7 +69,7 @@ export function SiteHeader({ showAuth = true }: SiteHeaderProps) {
             <div className="my-1 border-t border-border" />
             {showAuth && (
               <div className="flex flex-col gap-1 p-1">
-                <Button asChild variant="outline" size="sm">
+                <Button asChild variant="glass" size="sm">
                   <Link href="/login">Masuk</Link>
                 </Button>
                 <Button asChild size="sm">

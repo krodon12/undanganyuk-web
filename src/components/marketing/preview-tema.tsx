@@ -21,7 +21,7 @@ export function PreviewTema({ tema }: { tema: Tema }) {
           className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${
             mode === "mobile"
               ? "border-primary bg-primary text-primary-foreground"
-              : "border-border bg-surface text-muted-foreground hover:text-foreground"
+              : "border-border bg-surface text-foreground hover:text-foreground"
           }`}
         >
           <Smartphone className="size-4" aria-hidden />
@@ -33,7 +33,7 @@ export function PreviewTema({ tema }: { tema: Tema }) {
           className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${
             mode === "desktop"
               ? "border-primary bg-primary text-primary-foreground"
-              : "border-border bg-surface text-muted-foreground hover:text-foreground"
+              : "border-border bg-surface text-foreground hover:text-foreground"
           }`}
         >
           <Monitor className="size-4" aria-hidden />
@@ -65,20 +65,20 @@ function TemaScreen({ tema, tinggi }: { tema: Tema; tinggi: string }) {
     <div className={`${tinggi} overflow-hidden`}>
       {/* hero mock */}
       <div className="flex h-3/5 flex-col items-center justify-center bg-gradient-to-b from-secondary/50 to-accent/30 p-6 text-center">
-        <p className="text-xs uppercase tracking-widest text-muted-foreground">
+        <p className="text-xs uppercase tracking-widest text-foreground">
           The Wedding of
         </p>
         <p className="mt-3 font-serif text-2xl font-semibold text-primary">
           Andi &amp; Sari
         </p>
-        <p className="mt-2 text-xs text-muted-foreground">06 . 06 . 2027</p>
+        <p className="mt-2 text-xs text-foreground">06 . 06 . 2027</p>
       </div>
       <div className="space-y-2 p-4 text-center">
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-foreground">
           Kepada Yth. Bapak/Ibu/Saudara/i
         </p>
         <p className="font-medium">Tamu Undangan</p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-foreground">
           Tema demo: {tema.nama} — konten asli menyusul di Phase 2
         </p>
         <div className="mx-auto mt-3 rounded-full bg-primary px-6 py-2 text-xs font-medium text-primary-foreground">

@@ -38,7 +38,7 @@ export default async function TemaDetailPage({ params }: TemaDetailProps) {
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <Link
           href="/tema"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-2 text-sm text-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-4" aria-hidden />
           Kembali ke katalog
@@ -50,7 +50,7 @@ export default async function TemaDetailPage({ params }: TemaDetailProps) {
 
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">
+              <span className="rounded-full bg-muted px-3 py-1 text-xs text-foreground">
                 {tema.kategori}
               </span>
               <span
@@ -63,7 +63,7 @@ export default async function TemaDetailPage({ params }: TemaDetailProps) {
             </div>
 
             <h1 className="mt-4 font-serif text-4xl font-semibold">{tema.nama}</h1>
-            <p className="mt-4 text-muted-foreground">{tema.deskripsi}</p>
+            <p className="mt-4 text-foreground">{tema.deskripsi}</p>
 
             <ul className="mt-6 space-y-3 text-sm">
               {[
@@ -92,7 +92,7 @@ export default async function TemaDetailPage({ params }: TemaDetailProps) {
               </Button>
             </div>
 
-            <p className="mt-4 text-xs text-muted-foreground">
+            <p className="mt-4 text-xs text-foreground">
               Halaman ini demo UI — pemilihan tema akan aktif setelah backend
               tersambung (Phase 2).
             </p>
@@ -116,7 +116,7 @@ export default async function TemaDetailPage({ params }: TemaDetailProps) {
                 </div>
                 <div className="p-4">
                   <h3 className="font-semibold">{t.nama}</h3>
-                  <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+                  <p className="mt-1 line-clamp-2 text-sm text-foreground">
                     {t.deskripsi}
                   </p>
                 </div>

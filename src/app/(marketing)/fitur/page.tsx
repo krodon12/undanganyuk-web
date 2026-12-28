@@ -70,14 +70,14 @@ export default function FiturPage() {
     <>
       <section className="border-b border-border bg-muted/40">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-20">
-          <span className="inline-flex items-center gap-2 rounded-full border bg-surface px-4 py-1.5 text-sm text-muted-foreground">
+          <span className="inline-flex items-center gap-2 rounded-full border bg-surface px-4 py-1.5 text-sm text-foreground">
             <Sparkles className="size-4 text-accent" aria-hidden />
             Fitur Lengkap
           </span>
           <h1 className="mx-auto mt-6 max-w-2xl text-balance font-serif text-4xl font-semibold sm:text-5xl">
             Semua fitur untuk undangan yang berkesan
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-muted-foreground">
+          <p className="mx-auto mt-5 max-w-2xl text-foreground">
             Dirancang supaya kamu fokus ke momen bahagia, bukan urusan teknis.
           </p>
         </div>
@@ -93,10 +93,10 @@ export default function FiturPage() {
                   <Icon className="size-5" aria-hidden />
                 </div>
                 <h2 className="mt-4 text-lg font-semibold">{f.judul}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">{f.deskripsi}</p>
+                <p className="mt-2 text-sm text-foreground">{f.deskripsi}</p>
                 <ul className="mt-4 space-y-2 text-sm">
                   {f.poin.map((p) => (
-                    <li key={p} className="flex items-start gap-2 text-muted-foreground">
+                    <li key={p} className="flex items-start gap-2 text-foreground">
                       <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
                       {p}
                     </li>

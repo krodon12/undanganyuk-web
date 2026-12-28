@@ -15,14 +15,14 @@ export default function FaqPage() {
     <>
       <section className="border-b border-border bg-muted/40">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-20">
-          <span className="inline-flex items-center gap-2 rounded-full border bg-surface px-4 py-1.5 text-sm text-muted-foreground">
+          <span className="inline-flex items-center gap-2 rounded-full border bg-surface px-4 py-1.5 text-sm text-foreground">
             <MessageCircleQuestion className="size-4 text-accent" aria-hidden />
             Pusat Bantuan
           </span>
           <h1 className="mt-6 font-serif text-4xl font-semibold sm:text-5xl">
             Pertanyaan yang Sering Diajukan
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-muted-foreground">
+          <p className="mx-auto mt-5 max-w-2xl text-foreground">
             Tidak menemukan jawabanmu? Hubungi kami kapan saja.
           </p>
         </div>
@@ -40,11 +40,11 @@ export default function FaqPage() {
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <ChevronDown
-                  className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                  className="size-5 shrink-0 text-foreground transition-transform group-open:rotate-180"
                   aria-hidden
                 />
               </summary>
-              <p className="border-t border-border px-5 py-4 text-sm text-muted-foreground">
+              <p className="border-t border-border px-5 py-4 text-sm text-foreground">
                 {item.a}
               </p>
             </details>
@@ -53,7 +53,7 @@ export default function FaqPage() {
 
         <div className="mt-12 rounded-2xl border bg-muted/50 p-8 text-center">
           <h2 className="font-serif text-xl font-semibold">Masih ada pertanyaan?</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+          <p className="mx-auto mt-2 max-w-md text-sm text-foreground">
             Tim kami siap membantu kamu membuat undangan terbaik.
           </p>
           <Button asChild className="mt-6">

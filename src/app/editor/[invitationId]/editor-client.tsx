@@ -121,7 +121,7 @@ export function EditorClient({ data }: { data: EditorData }) {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-surface p-4">
           <div className="min-w-0">
             <h1 className="truncate font-serif text-lg font-semibold">{data.title}</h1>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-foreground">
               /i/{data.slug} · status {data.status}
             </p>
           </div>
@@ -164,7 +164,7 @@ export function EditorClient({ data }: { data: EditorData }) {
               className={`rounded-full border px-4 py-1.5 text-sm capitalize transition-colors ${
                 tab === t
                   ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-surface text-muted-foreground hover:text-foreground"
+                  : "border-border bg-surface text-foreground hover:text-foreground"
               }`}
             >
               {t === "tema" ? "Tema & Template" : "Konten"}
@@ -217,7 +217,7 @@ function SaveIndicator({ status, label }: { status: SaveStatus; label: string })
     status === "error"
       ? "text-destructive"
       : status === "saving" || status === "dirty"
-        ? "text-muted-foreground"
+        ? "text-foreground"
         : "text-green-700";
   return (
     <span className={`inline-flex items-center gap-1.5 text-xs ${color}`} aria-live="polite">
@@ -279,7 +279,7 @@ function TemplatePicker({
                   </span>
                 )}
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-foreground">
                 {locked ? "Butuh paket Premium" : t.kategori}
               </p>
             </button>
@@ -313,7 +313,7 @@ function SectionEditors({
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {(["a", "b"] as const).map((side) => (
             <div key={side} className="space-y-2">
-              <p className="text-xs font-medium text-muted-foreground">
+              <p className="text-xs font-medium text-foreground">
                 {side === "a" ? "Mempelai Pria" : "Mempelai Wanita"}
               </p>
               <input
@@ -371,7 +371,7 @@ function SectionEditors({
           {s.event.data.items.map((ev, i) => (
             <div key={i} className="space-y-2 rounded-lg border p-3">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-medium text-muted-foreground">Acara {i + 1}</p>
+                <p className="text-xs font-medium text-foreground">Acara {i + 1}</p>
                 <button
                   className="text-xs text-destructive hover:underline"
                   onClick={() =>
@@ -459,7 +459,7 @@ function SectionEditors({
             </div>
           ))}
           <button
-            className="w-full rounded-lg border border-dashed py-2 text-sm text-muted-foreground hover:bg-muted"
+            className="w-full rounded-lg border border-dashed py-2 text-sm text-foreground hover:bg-muted"
             onClick={() =>
               patch("event", {
                 ...s.event,
@@ -484,7 +484,7 @@ function SectionEditors({
           {s.story.data.items.map((st, i) => (
             <div key={i} className="space-y-2 rounded-lg border p-3">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-medium text-muted-foreground">Cerita {i + 1}</p>
+                <p className="text-xs font-medium text-foreground">Cerita {i + 1}</p>
                 <button
                   className="text-xs text-destructive hover:underline"
                   onClick={() =>
@@ -543,7 +543,7 @@ function SectionEditors({
             </div>
           ))}
           <button
-            className="w-full rounded-lg border border-dashed py-2 text-sm text-muted-foreground hover:bg-muted"
+            className="w-full rounded-lg border border-dashed py-2 text-sm text-foreground hover:bg-muted"
             onClick={() =>
               patch("story", {
                 ...s.story,

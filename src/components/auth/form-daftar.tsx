@@ -19,7 +19,7 @@ export function FormDaftar() {
       <div>
         <label htmlFor="nama" className="mb-1.5 block text-sm font-medium">Nama Lengkap</label>
         <div className="relative">
-          <User className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+          <User className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground" aria-hidden />
           <input
             id="nama"
             name="nama"
@@ -28,7 +28,7 @@ export function FormDaftar() {
             minLength={3}
             autoComplete="name"
             placeholder="Nama kamu"
-            className="w-full rounded-lg border border-border bg-background py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary/40"
+            className="glass w-full rounded-lg py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary/40"
           />
         </div>
       </div>
@@ -36,7 +36,7 @@ export function FormDaftar() {
       <div>
         <label htmlFor="email-reg" className="mb-1.5 block text-sm font-medium">Email</label>
         <div className="relative">
-          <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+          <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground" aria-hidden />
           <input
             id="email-reg"
             name="email"
@@ -44,7 +44,7 @@ export function FormDaftar() {
             required
             autoComplete="email"
             placeholder="nama@email.com"
-            className="w-full rounded-lg border border-border bg-background py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary/40"
+            className="glass w-full rounded-lg py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary/40"
           />
         </div>
       </div>
@@ -52,7 +52,7 @@ export function FormDaftar() {
       <div>
         <label htmlFor="password-reg" className="mb-1.5 block text-sm font-medium">Password</label>
         <div className="relative">
-          <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+          <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground" aria-hidden />
           <input
             id="password-reg"
             name="password"
@@ -61,7 +61,7 @@ export function FormDaftar() {
             minLength={8}
             autoComplete="new-password"
             placeholder="Minimal 8 karakter + angka"
-            className="w-full rounded-lg border border-border bg-background py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary/40"
+            className="glass w-full rounded-lg py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary/40"
           />
         </div>
       </div>

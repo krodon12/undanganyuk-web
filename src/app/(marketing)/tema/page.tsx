@@ -48,7 +48,7 @@ async function DaftarTema({ kategori }: { kategori?: string }) {
           <h1 className="text-balance font-serif text-4xl font-semibold sm:text-5xl">
             Katalog Tema
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-muted-foreground">
+          <p className="mx-auto mt-5 max-w-2xl text-foreground">
             Pilih tema yang paling menggambarkan ceritamu. Semua tema bisa
             dikustomisasi dan diganti kapan saja.
           </p>
@@ -69,7 +69,7 @@ async function DaftarTema({ kategori }: { kategori?: string }) {
                 className={`rounded-full border px-4 py-2 text-sm transition-colors ${
                   aktif
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
+                    : "border-border bg-surface text-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 {k === "semua" ? "Semua" : KATEGORI_LABEL[k as TemaKategori]}
@@ -78,7 +78,7 @@ async function DaftarTema({ kategori }: { kategori?: string }) {
           })}
         </div>
 
-        <p className="mt-6 text-center text-sm text-muted-foreground">
+        <p className="mt-6 text-center text-sm text-foreground">
           {filtered.length} tema ditemukan
         </p>
 
@@ -103,10 +103,10 @@ async function DaftarTema({ kategori }: { kategori?: string }) {
                     </span>
                   )}
                 </div>
-                <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+                <p className="mt-2 line-clamp-2 text-sm text-foreground">
                   {tema.deskripsi}
                 </p>
-                <span className="mt-3 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground">
+                <span className="mt-3 inline-block rounded-full bg-muted px-2.5 py-0.5 text-xs text-foreground">
                   {KATEGORI_LABEL[tema.kategori]}
                 </span>
               </div>
@@ -115,7 +115,7 @@ async function DaftarTema({ kategori }: { kategori?: string }) {
         </div>
 
         {filtered.length === 0 && (
-          <p className="py-16 text-center text-muted-foreground">
+          <p className="py-16 text-center text-foreground">
             Belum ada tema di kategori ini.
           </p>
         )}
@@ -136,7 +136,7 @@ async function DaftarTema({ kategori }: { kategori?: string }) {
 export default function TemaPage({ searchParams }: TemaPageProps) {
   return (
     <Suspense fallback={
-      <div className="mx-auto max-w-6xl px-4 py-20 text-center text-muted-foreground sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-20 text-center text-foreground sm:px-6">
         Memuat katalog tema…
       </div>
     }>

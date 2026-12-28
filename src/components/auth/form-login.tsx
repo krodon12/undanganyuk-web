@@ -21,7 +21,7 @@ export function FormLogin() {
           Email
         </label>
         <div className="relative">
-          <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+          <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground" aria-hidden />
           <input
             id="email"
             name="email"
@@ -29,7 +29,7 @@ export function FormLogin() {
             required
             autoComplete="email"
             placeholder="nama@email.com"
-            className="w-full rounded-lg border border-border bg-background py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary/40"
+            className="glass w-full rounded-lg py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary/40"
           />
         </div>
       </div>
@@ -39,7 +39,7 @@ export function FormLogin() {
           Password
         </label>
         <div className="relative">
-          <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+          <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground" aria-hidden />
           <input
             id="password"
             name="password"
@@ -47,7 +47,7 @@ export function FormLogin() {
             required
             autoComplete="current-password"
             placeholder="••••••••"
-            className="w-full rounded-lg border border-border bg-background py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary/40"
+            className="glass w-full rounded-lg py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary/40"
           />
         </div>
       </div>

@@ -32,7 +32,7 @@ export function FormBaru() {
           placeholder="Pernikahan Rizky & Anisa"
           className={inputCls}
         />
-        <p className="mt-1 text-xs text-muted-foreground">Muncul sebagai nama undangan di dashboard.</p>
+        <p className="mt-1 text-xs text-foreground">Muncul sebagai nama undangan di dashboard.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
@@ -89,7 +89,7 @@ export function FormBaru() {
 
       <div>
         <label htmlFor="description" className="mb-1.5 block text-sm font-medium">
-          Deskripsi <span className="text-muted-foreground">(opsional)</span>
+          Deskripsi <span className="text-foreground">(opsional)</span>
         </label>
         <textarea
           id="description"

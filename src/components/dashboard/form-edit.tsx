@@ -110,7 +110,7 @@ export function FormEdit({ undangan }: { undangan: UndanganEdit }) {
 
       <div>
         <label htmlFor="description" className="mb-1.5 block text-sm font-medium">
-          Deskripsi <span className="text-muted-foreground">(opsional)</span>
+          Deskripsi <span className="text-foreground">(opsional)</span>
         </label>
         <textarea
           id="description"

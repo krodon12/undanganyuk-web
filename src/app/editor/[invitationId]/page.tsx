@@ -65,7 +65,7 @@ function EditorInner({ params }: { params: Promise<{ invitationId: string }> }) 
       <div className="flex items-center justify-between border-b bg-surface px-4 py-3">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-2 text-sm text-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-4" aria-hidden />
           Dashboard

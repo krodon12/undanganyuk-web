@@ -15,7 +15,7 @@ export function KatalogTema() {
   return (
     <>
       <div className="mx-auto max-w-6xl px-4 pb-16 text-center sm:px-6">
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-foreground">
           Klik kartu tema untuk membuka detail. Data katalog ini masih berupa
           demo — belum tersambung ke backend.
         </p>
@@ -47,18 +47,18 @@ export function KatalogTema() {
             </div>
             <div className="p-6">
               <h2 className="font-serif text-2xl font-semibold">{preview.nama}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{preview.deskripsi}</p>
+              <p className="mt-2 text-sm text-foreground">{preview.deskripsi}</p>
               <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <dt className="text-muted-foreground">Kategori</dt>
+                  <dt className="text-foreground">Kategori</dt>
                   <dd className="font-medium">{preview.kategori}</dd>
                 </div>
                 <div>
-                  <dt className="text-muted-foreground">Tipe</dt>
+                  <dt className="text-foreground">Tipe</dt>
                   <dd className="font-medium">{preview.premium ? "Premium" : "Gratis"}</dd>
                 </div>
               </dl>
-              <p className="mt-6 rounded-lg bg-muted p-4 text-sm text-muted-foreground">
+              <p className="mt-6 rounded-lg bg-muted p-4 text-sm text-foreground">
                 Preview penuh undangan akan tersedia setelah integrasi backend
                 (Phase 2). Untuk sekarang, ini adalah demo statis.
               </p>

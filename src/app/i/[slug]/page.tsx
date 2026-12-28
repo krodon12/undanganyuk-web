@@ -58,7 +58,7 @@ export default function UndanganPublikPage({ params }: Props) {
     <Suspense
       fallback={
         <main className="flex min-h-svh items-center justify-center bg-background">
-          <p className="animate-pulse text-sm text-muted-foreground">Memuat undangan…</p>
+          <p className="animate-pulse text-sm text-foreground">Memuat undangan…</p>
         </main>
       }
     >

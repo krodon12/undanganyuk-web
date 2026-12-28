@@ -16,6 +16,7 @@ const buttonVariants = cva(
           "border border-input bg-background shadow-xs hover:bg-muted focus-visible:ring-ring/30",
         secondary: "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/90",
         ghost: "hover:bg-muted hover:text-foreground",
+        glass: "btn-glass text-primary rounded-xl",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
